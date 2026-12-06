@@ -8,10 +8,12 @@ public class FacturacionTienda {
 
   private static final int CLIENTE_ESTUDIANTE = 1;
   private static final int CLIENTE_JUBILADO = 2;
-  private static final int CLIENTE_EMPLEADO = 3;
+  private static final int CLIENTE_FAMILIA_NUMEROSA = 3;
+  private static final int CLIENTE_EMPLEADO = 4;
 
   private static final double DESCUENTO_ESTUDIANTE = 0.10;
   private static final double DESCUENTO_JUBILADO = 0.15;
+  private static final double DESCUENTO_FAMILIA_NUMEROSA = 0.20;
   private static final double DESCUENTO_EMPLEADO = 0.30;
   private static final double RECARGO_ENVIO_URGENTE = 4.95;
   private static final double FACTOR_IVA = 1.21;
@@ -37,8 +39,9 @@ public class FacturacionTienda {
    *
    * @param precioBase precio de una unidad, en euros
    * @param unidades número de unidades compradas
-   * @param tipoCliente tipo de cliente: 1 = estudiante (10 % de descuento), 2 = jubilado (15 %);
-   *     cualquier otro valor no aplica descuento
+   * @param tipoCliente tipo de cliente: 1 = estudiante (10 %), 2 = jubilado (15 %),
+   *     3 = familia numerosa (20 %), 4 = empleado (30 %); cualquier otro valor no aplica
+   *     descuento
    * @param conEnvio {@code true} si se solicita envío urgente a domicilio (recargo de 4,95 EUR)
    * @return importe final con descuento, recargo de envío e IVA (21 %) aplicados
    */
@@ -55,6 +58,8 @@ public class FacturacionTienda {
       return subtotal - (subtotal * DESCUENTO_ESTUDIANTE);
     } else if (tipoCliente == CLIENTE_JUBILADO) {
       return subtotal - (subtotal * DESCUENTO_JUBILADO);
+    } else if (tipoCliente == CLIENTE_FAMILIA_NUMEROSA) {
+      return subtotal - (subtotal * DESCUENTO_FAMILIA_NUMEROSA);
     } else if (tipoCliente == CLIENTE_EMPLEADO) {
       return subtotal - (subtotal * DESCUENTO_EMPLEADO);
     }
