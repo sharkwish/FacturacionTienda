@@ -1,8 +1,5 @@
 /**
- * Módulo de facturación de la tienda.
- *
- * <p>Calcula el importe final a cobrar a un cliente aplicando, por este orden, el descuento
- * según el tipo de cliente, el recargo por envío urgente y el IVA.
+Calcula el importe final a cobrar a un cliente aplicando, por este orden, el descuento
  */
 public class FacturacionTienda {
 
@@ -19,13 +16,10 @@ public class FacturacionTienda {
   private static final double FACTOR_IVA = 1.21;
 
   private FacturacionTienda() {
-    // Clase de utilidades: no se instancia.
-  }
+
 
   /**
    * Punto de entrada: muestra por consola el importe de una compra de prueba.
-   *
-   * @param args argumentos de línea de comandos (no se utilizan)
    */
   public static void main(String[] args) {
     // Prueba de funcionamiento:
@@ -34,17 +28,7 @@ public class FacturacionTienda {
     System.out.println("Importe total a pagar: " + resultado);
   }
 
-  /**
-   * Calcula el importe total a pagar por una compra.
-   *
-   * @param precioBase precio de una unidad, en euros
-   * @param unidades número de unidades compradas
-   * @param tipoCliente tipo de cliente: 1 = estudiante (10 %), 2 = jubilado (15 %),
-   *     3 = familia numerosa (20 %), 4 = empleado (30 %); cualquier otro valor no aplica
-   *     descuento
-   * @param conEnvio {@code true} si se solicita envío urgente a domicilio (recargo de 4,95 EUR)
-   * @return importe final con descuento, recargo de envío e IVA (21 %) aplicados
-   */
+
   public static double calcularImporteTotal(
       double precioBase, int unidades, int tipoCliente, boolean conEnvio) {
     double subtotal = precioBase * unidades;
