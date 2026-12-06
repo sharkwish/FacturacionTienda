@@ -1,30 +1,49 @@
 public class FacturacionTienda {
 
+  private static final int CLIENTE_ESTUDIANTE = 1;
+  private static final int CLIENTE_JUBILADO = 2;
+
+  private static final double DESCUENTO_ESTUDIANTE = 0.10;
+  private static final double DESCUENTO_JUBILADO = 0.15;
+  private static final double RECARGO_ENVIO_URGENTE = 4.95;
+  private static final double FACTOR_IVA = 1.21;
+
+  private FacturacionTienda() {
+    // Clase de utilidades: no se instancia.
+  }
+
   public static void main(String[] args) {
     // Prueba de funcionamiento:
     // precioBase = 100.0, unidades = 2, tipoCliente = 1 (estudiante), conEnvio = true
-    double resultado = calc(100.0, 2, 1, true);
+    double resultado = calcularImporteTotal(100.0, 2, CLIENTE_ESTUDIANTE, true);
     System.out.println("Importe total a pagar: " + resultado);
   }
 
-  public static double calc(double p, int c, int t, boolean e) {
-    double subtotal = p * c;
+  public static double calcularImporteTotal(
+      double precioBase, int unidades, int tipoCliente, boolean conEnvio) {
+    double subtotal = precioBase * unidades;
+    subtotal = aplicarDescuento(subtotal, tipoCliente);
+    subtotal = aplicarRecargoEnvio(subtotal, conEnvio);
+    return aplicarIva(subtotal);
+  }
 
-    // Descuento según tipo de cliente: 1 = Estudiante (10%), 2 = Jubilado (15%)
-    if (t == 1) {
-      subtotal = subtotal - (subtotal * 0.10);
-    } else if (t == 2) {
-      subtotal = subtotal - (subtotal * 0.15);
+  private static double aplicarDescuento(double subtotal, int tipoCliente) {
+    if (tipoCliente == CLIENTE_ESTUDIANTE) {
+      return subtotal - (subtotal * DESCUENTO_ESTUDIANTE);
+    } else if (tipoCliente == CLIENTE_JUBILADO) {
+      return subtotal - (subtotal * DESCUENTO_JUBILADO);
     }
+    return subtotal;
+  }
 
-    // Recargo por gastos de envío urgente a domicilio
-    if (e) {
-      subtotal = subtotal + 4.95;
+  private static double aplicarRecargoEnvio(double subtotal, boolean conEnvio) {
+    if (conEnvio) {
+      return subtotal + RECARGO_ENVIO_URGENTE;
     }
+    return subtotal;
+  }
 
-    // Impuesto general indirecto (IVA 21%)
-    double total = subtotal * 1.21;
-
-    return total;
+  private static double aplicarIva(double subtotal) {
+    return subtotal * FACTOR_IVA;
   }
 }
